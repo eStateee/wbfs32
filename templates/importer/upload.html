@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Загрузка JSON файла</h2>
+    
+    <p>Формат файла должен быть следующим:</p>
+    <pre style="background: #eee; padding: 10px; border-radius: 4px;">
+[
+    {
+        "name": "random string less than 50 characters",
+        "date": "2024-05-12_14:30"
+    }
+]
+    </pre>
+
+    <form method="post" enctype="multipart/form-data" style="margin-top: 20px;">
+        {% csrf_token %}
+        <div style="margin-bottom: 15px;">
+            <label for="json_file" style="display: block; margin-bottom: 5px; font-weight: bold;">Выберите .json файл:</label>
+            <input type="file" id="json_file" name="json_file" accept=".json" required>
+        </div>
+        <button type="submit" style="background-color: #007BFF; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 3px;">
+            Загрузить и сохранить
+        </button>
+    </form>
+{% endblock %}

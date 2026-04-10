@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+    <!-- DataTables CSS-->
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <style>
+        /* Small adjustments to integrate datatables neatly without a framework */
+        table.dataTable tbody tr {
+            background-color: #fff;
+        }
+        table.dataTable tbody th, table.dataTable tbody td {
+            padding: 8px 10px;
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <h2>Имеющиеся записи</h2>
+    
+    <table id="recordsTable" class="display" style="width:100%">
+        <thead>
+            <tr>
+                <th>Имя (Name)</th>
+                <th>Дата (Date)</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+{% endblock %}
+
+{% block extra_js %}
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- DataTables JS-->
+    <script type="text/javascript" src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            $('#recordsTable').DataTable({
+                "processing": true,
+                "serverSide": true,
+                "ajax": "{% url 'api_records' %}",
+                "columns": [
+                    { "data": 0 }, // Map first index in data array to 'name'
+                    { "data": 1 }  // Map second index in data array to 'date'
+                ],
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/ru.json"
+                }
+            });
+        });
+    </script>
+{% endblock %}
